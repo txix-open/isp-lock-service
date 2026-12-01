@@ -26,7 +26,7 @@ type Remote struct {
 type Redis struct {
 	Address  string         `schema:"Адрес,обязательное, если sentinel не указан"`
 	Username string         `schema:"Имя пользователя"`
-	Password string         `schema:"Пароль"`
+	Password string         `schema:"Пароль" schemaGen:"sensitive"`
 	Sentinel *RedisSentinel `schema:"Настройки sentinel,обязательно, если address не указан"`
 
 	Db     int    `schema:"номер БД в redis"`
@@ -37,7 +37,7 @@ type RedisSentinel struct {
 	Addresses  []string `validate:"required" schema:"Адреса нод в кластере"`
 	MasterName string   `validate:"required" schema:"Имя мастера"`
 	Username   string   `schema:"Имя пользователя в sentinel"`
-	Password   string   `schema:"Пароль в sentinel"`
+	Password   string   `schema:"Пароль в sentinel" schemaGen:"sensitive"`
 }
 
 type InMemLimiter struct {
